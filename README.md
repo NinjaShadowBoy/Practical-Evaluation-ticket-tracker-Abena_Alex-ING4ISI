@@ -1,50 +1,51 @@
-# Welcome to your Expo app 👋
+# Ticket Tracker
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A small mobile app for tracking tickets (tasks), built with Expo and React
+Native as a practical evaluation for the ING4 ISI course, by Abena Alex.
 
-## Get started
+What you can do:
 
-1. Install dependencies
+- Add a ticket with a title and an optional description
+- Move it through its states: **created**, **ongoing**, **completed**
+- Rate completed tickets with stars
+- Expand a ticket to see its details, and delete it (with a confirmation)
+- See how many tickets are done at a glance
 
-   ```bash
-   npm install
-   ```
+Tickets are kept in memory, so they reset when the app restarts.
+A short demo is in [`ticket-tracker-demo.mp4`](ticket-tracker-demo.mp4).
 
-2. Start the app
+## Tech
 
-   ```bash
-   npx expo start
-   ```
+- Expo SDK 54 with Expo Router (file-based routing in `app/`)
+- React Native 0.81, React 19, TypeScript
+- NativeWind / twrnc for styling, React Native Paper, Bottom Sheet
 
-In the output, you'll find options to open the app in a
+## Run it
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+You need Node.js 20 or newer and [pnpm](https://pnpm.io) (the lockfile is
+`pnpm-lock.yaml`). To run on a phone, install
+[Expo Go](https://expo.dev/go) on it.
 
 ```bash
-npm run reset-project
+git clone https://github.com/NinjaShadowBoy/Practical-Evaluation-ticket-tracker-Abena_Alex-ING4ISI.git
+cd Practical-Evaluation-ticket-tracker-Abena_Alex-ING4ISI
+pnpm install
+pnpm start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Then:
 
-## Learn more
+- scan the QR code with Expo Go (Android) or the Camera app (iOS), or
+- press `a` for an Android emulator, `i` for the iOS simulator, `w` for the web.
 
-To learn more about developing your project with Expo, look at the following resources:
+`pnpm android`, `pnpm ios` and `pnpm web` start straight on that platform.
+`pnpm lint` runs ESLint.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Project layout
 
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```
+app/(tabs)/index.tsx          the ticket list screen
+components/ui/Ticket.tsx      a single ticket card (state, rating, delete)
+components/ui/AddTicketModal.tsx  the "new ticket" form
+interfaces/ticket.interface.ts    the Ticket type
+```
